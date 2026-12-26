@@ -1,8 +1,8 @@
 import eslint from "@eslint/js";
-import { defineConfig } from "eslint/config"
+import eslintReact from "@eslint-react/eslint-plugin";
+import { defineConfig } from "eslint/config";
 import eslintPluginAstro from "eslint-plugin-astro";
 import hooksPlugin from "eslint-plugin-react-hooks";
-import reactPlugin from "eslint-plugin-react";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
@@ -13,20 +13,10 @@ export default defineConfig(
   {
     // Exclude .astro files
     files: ["**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mtsx}"],
-    ...reactPlugin.configs.flat.recommended,
-  },
-  {
-    files: ["**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mtsx}"],
-    ...reactPlugin.configs.flat["jsx-runtime"],
-  },
-  {
-    settings: {
-      react: {
-        version: "detect",
-      },
-    },
+    ...eslintReact.configs["recommended-type-checked"],
   },
   hooksPlugin.configs.flat.recommended,
+  eslintReact.configs["disable-conflict-eslint-plugin-react-hooks"],
   {
     languageOptions: {
       parserOptions: {
