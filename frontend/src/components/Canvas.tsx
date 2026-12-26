@@ -90,6 +90,7 @@ export default function Canvas({ strokes, commitStroke }: CanvasProps) {
       />
       {visibleStrokes.map((stroke, i) => (
         <polyline
+          // eslint-disable-next-line @eslint-react/no-array-index-key
           key={i}
           points={stroke.map((p) => `${p[0]},${p[1]}`).join(" ")}
           fill="none"

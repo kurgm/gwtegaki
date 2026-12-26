@@ -47,7 +47,7 @@ export default function App() {
     [addStroke]
   );
 
-  const resultLoadable = useSearchResultLoadable(strokes);
+  const resultLoadable = getSearchResultLoadable(strokes);
   const fallbackMessage: string = (() => {
     switch (appState.type) {
       case "warming":
@@ -139,7 +139,7 @@ const emptyResultLoadable = new Loadable<undefined>(Promise.resolve(undefined));
 
 const resultCache = new WeakMap<Stroke, Loadable<SearchResponse>>();
 
-function useSearchResultLoadable(
+function getSearchResultLoadable(
   strokes: Stroke[]
 ): Loadable<SearchResponse | undefined> {
   const stroke = strokes[strokes.length - 1];
