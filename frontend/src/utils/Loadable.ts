@@ -21,6 +21,7 @@ export class Loadable<T> {
   }
 }
 
+// eslint-disable-next-line @eslint-react/no-unnecessary-use-prefix
 export function useLoadable<T>(
   loadable: Loadable<T>
 ):

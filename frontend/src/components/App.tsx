@@ -31,6 +31,9 @@ export default function App() {
       }
     );
   }, []);
+  useEffect(() => {
+    void loadGwtegakiModel(); // preload
+  }, []);
 
   const { strokes, addStroke, clearStrokes, undoStroke } = useStrokeState();
 
@@ -44,7 +47,7 @@ export default function App() {
     [addStroke]
   );
 
-  const resultLoadable = useSearchResultLoadable(strokes);
+  const resultLoadable = getSearchResultLoadable(strokes);
   const fallbackMessage: string = (() => {
     switch (appState.type) {
       case "warming":
@@ -117,9 +120,12 @@ const apiWarmup = (() => {
   return () => (promise ??= warmup());
 })();
 
-const gwtegakiModelPromise = import("gwtegaki-model");
+const loadGwtegakiModel = (() => {
+  let promise: Promise<typeof import("gwtegaki-model")>;
+  return () => (promise ??= import("gwtegaki-model"));
+})();
 async function searchByStrokes(strokes: Stroke[]) {
-  const { strokes_to_feature_array, modelVersion } = await gwtegakiModelPromise;
+  const { strokes_to_feature_array, modelVersion } = await loadGwtegakiModel();
   const feature = strokes_to_feature_array(strokes).map((x) => Math.fround(x));
   const query = feature.join(" ");
 
@@ -133,7 +139,7 @@ const emptyResultLoadable = new Loadable<undefined>(Promise.resolve(undefined));
 
 const resultCache = new WeakMap<Stroke, Loadable<SearchResponse>>();
 
-function useSearchResultLoadable(
+function getSearchResultLoadable(
   strokes: Stroke[]
 ): Loadable<SearchResponse | undefined> {
   const stroke = strokes[strokes.length - 1];
