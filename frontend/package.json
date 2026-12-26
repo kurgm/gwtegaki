@@ -21,19 +21,17 @@
     "not IE 11"
   ],
   "devDependencies": {
-    "@astrojs/check": "^0.9.8",
-    "@astrojs/react": "^5.0.3",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.11",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "astro": "^6.1.8",
+    "astro": "^7.5.3",
     "eslint": "^9.39.4",
     "eslint-plugin-astro": "^1.7.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.58.2",
-    "vite-plugin-top-level-await": "^1.6.0",
-    "vite-plugin-wasm": "^3.6.0"
+    "typescript-eslint": "^8.58.2"
   },
   "dependencies": {
     "nanostores": "^1.3.0",

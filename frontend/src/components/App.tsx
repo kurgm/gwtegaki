@@ -31,6 +31,9 @@ export default function App() {
       }
     );
   }, []);
+  useEffect(() => {
+    void loadGwtegakiModel(); // preload
+  }, []);
 
   const { strokes, addStroke, clearStrokes, undoStroke } = useStrokeState();
 
@@ -117,9 +120,12 @@ const apiWarmup = (() => {
   return () => (promise ??= warmup());
 })();
 
-const gwtegakiModelPromise = import("gwtegaki-model");
+const loadGwtegakiModel = (() => {
+  let promise: Promise<typeof import("gwtegaki-model")>;
+  return () => (promise ??= import("gwtegaki-model"));
+})();
 async function searchByStrokes(strokes: Stroke[]) {
-  const { strokes_to_feature_array, modelVersion } = await gwtegakiModelPromise;
+  const { strokes_to_feature_array, modelVersion } = await loadGwtegakiModel();
   const feature = strokes_to_feature_array(strokes).map((x) => Math.fround(x));
   const query = feature.join(" ");
 
